@@ -29,7 +29,7 @@ There are three options for compilation:
 
 ### Rewrite without compilation
 
-`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t NONE
+`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t NONE`
 
 
 
