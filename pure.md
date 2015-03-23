@@ -17,7 +17,7 @@ There are three options for compilation:
 
 * Compile ontology into /tmp/example.idc:
 
-`java -jar pure-rewriter-*.jar compile /tmp/example.dlp -t ID -c /tmp/example.idc`
+`java -jar pure-rewriter-*.jar compile /tmp/example.dlp -t ID -f /tmp/example.idc`
 
 * Rewrite the query using the compiled ontology file:
 
@@ -25,8 +25,7 @@ There are three options for compilation:
 
 * Unfold the pivotal query:
 
-`java -jar pure-rewriter-*.jar unfold -c /tmp/myonto.idc -t ID -q
-/tmp/pivotal.dlp`
+`java -jar pure-rewriter-*.jar unfold -c /tmp/example.idc -t ID -q /tmp/pivotal.dlp`
 
 
 ### Rewrite without compilation
