@@ -32,4 +32,13 @@ There are three options for compilation:
 `java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t NONE`
 
 
+### Other useful options
+
+* One line rewriting with compilation and unfolding:
+
+`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t ID -u`
+
+* Rewrite multiple queries from a file
+
+`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q /tmp/queries.dlp -t ID`
 
