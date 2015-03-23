@@ -1,5 +1,5 @@
-Welcome to the graal wiki!
+Welcome to Graal's wiki!
 
-[Get started with Pure-rewriter](./pure)
+Currently, we only describe the query rewriting tools.
 
-Download Pure-rewriter: [pure-rewriter-0.7.1.jar](https://github.com/graphik-team/downloads/raw/master/pure-rewriter-0.7.1.jar)
+[Getting started with the query rewriter](./pure)
