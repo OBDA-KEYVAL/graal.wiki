@@ -2,7 +2,9 @@
 
 Pure-rewriter program includes both the basic and the compilation-based version of Pure.
 
-Download Pure-rewriter: [pure-rewriter-0.7.1.jar](https://github.com/graphik-team/downloads/raw/master/pure-rewriter-0.7.1.jar)
+Download [pure-rewriter](https://github.com/graphik-team/downloads/raw/master/pure-rewriter-0.7.1.jar)
+
+Download [example.dlp](https://github.com/graphik-team/downloads/raw/master/example.dlp)
 
 There are three options for compilation:
 * NONE: no compilation
