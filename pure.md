@@ -1,6 +1,6 @@
 # Pure rewriter
 
-Pure-rewriter program includes both the basic and the compilation-based version of Pure.
+Pure-rewriter program includes both the basic and the compilation-based versions of Pure.
 
 Download [pure-rewriter](https://github.com/graphik-team/downloads/raw/master/pure-rewriter-0.7.1.jar)
 
