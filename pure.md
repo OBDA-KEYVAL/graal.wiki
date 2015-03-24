@@ -15,31 +15,31 @@ There are three options for compilation:
 
 ### Rewrite with ID compilation 
 
-* Compile ontology into /tmp/example.idc:
+* Compile ontology into ./example.idc:
 
-`java -jar pure-rewriter-*.jar compile /tmp/example.dlp -t ID -f /tmp/example.idc`
+`java -jar pure-rewriter-*.jar compile ./example.dlp -t ID -f ./example.idc`
 
 * Rewrite the query using the compiled ontology file:
 
-`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -c /tmp/example.idc -t ID > /tmp/pivotal.dlp`
+`java -jar pure-rewriter-*.jar rewrite ./example.dlp -q "?(X):- criticalManager(X),woman(X)." -c ./example.idc -t ID > ./pivotal.dlp`
 
 * Unfold the pivotal query:
 
-`java -jar pure-rewriter-*.jar unfold -c /tmp/example.idc -t ID -q /tmp/pivotal.dlp`
+`java -jar pure-rewriter-*.jar unfold -c ./example.idc -t ID -q ./pivotal.dlp`
 
 
 ### Rewrite without compilation
 
-`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t NONE`
+`java -jar pure-rewriter-*.jar rewrite ./example.dlp -q "?(X):- criticalManager(X),woman(X)." -t NONE`
 
 
 ### Other useful options
 
 * One line rewriting with compilation and unfolding:
 
-`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q "?(X):- criticalManager(X),woman(X)." -t ID -u`
+`java -jar pure-rewriter-*.jar rewrite ./example.dlp -q "?(X):- criticalManager(X),woman(X)." -t ID -u`
 
 * Rewrite multiple queries from a file
 
-`java -jar pure-rewriter-*.jar rewrite /tmp/example.dlp -q /tmp/queries.dlp -t ID`
+`java -jar pure-rewriter-*.jar rewrite ./example.dlp -q ./queries.dlp -t ID`
 
