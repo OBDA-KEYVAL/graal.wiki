@@ -1,6 +1,6 @@
 # Pure rewriter
 
-Pure-rewriter program includes both the basic and the compilation-based versions of Pure.
+The following program (Pure-rewriter) includes both the basic and the compilation-based versions of Pure.
 
 Download [pure-rewriter](https://github.com/graphik-team/downloads/raw/master/pure-rewriter-0.7.1.jar)
 
@@ -11,7 +11,7 @@ There are three options for compilation:
 * H: compilation of hierarchical rules
 * ID: compilation of all compilable rules
 
-## Running example from the paper
+## Running example from the paper on Graal at RuleML 2015
 
 ### Rewrite with ID compilation 
 
