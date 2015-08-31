@@ -1,1 +1,1 @@
-Welcome to the graal wiki!
+[See Graal homepage](https://graphik-team.github.io/graal)
