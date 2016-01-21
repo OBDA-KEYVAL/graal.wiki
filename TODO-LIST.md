@@ -1,6 +1,6 @@
 OBDA KeyVal (Cahier des charges)
 
-Classes java à implémenter. Le suffixe **graal: **indique que la classe existe déjà dans Graal.
+Classes java à implémenter. Le suffixe **graal:** indique que la classe existe déjà dans Graal.
 
 Pour la représentation interne des requêtes et des règles.
 
