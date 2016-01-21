@@ -1,0 +1,25 @@
+OBDA KeyVal (Cahier des charges)
+
+Classes java à implémenter. Le suffixe graal: indique que la classe existe déjà dans Graal.
+
+Pour la représentation interne des requêtes et des règles.
+
+ * **Path-atom**, on choisi de le définir comme une sous classe de **graal:Atom**. Un path-atom est composé par un path-predicate et une instance de la classe **graal:Term** (son arité est toujours 1). Par exemple, professor.name(bob) ou professor.telephone(x)
+ * **Path-predicate**, défini un chemin, ou séquencé de clés. Par exemple, professor.name
+ * **Path-query**, est un path-atom ou le terme est toujours une variable, e.g. name(x). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans QueryParser).
+ * **NORule**, on choisi de le définir comme une sous-classe de graal:Rule. Elle contient un seul path-atom en prémisse et en conclusion, qui peuvent utiliser des variables différentes. Par exempe, name(x) -> contact(x). Pour l’instant on rajoute aussi la vérification que une règle utilise des path-atoms sans constantes (qui reviennent en pratique à des path-queries, mais dont le type Java est différent). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans RuleParser).
+ * **QueryParser**, cette classe prend en entrée une requête JSON (qu’on exprime en format JSON, e.g. { "parcours" : { "vers" : { "les" : { "feuilles" : "?x"  } } } )  et restitue la représentation interne de la requête. Attention, utiliser un parser JSON existent pour la tâche. On assume que toute variable soit précédée par un point d’intérrogaton ("?"). 
+ * **RuleParser**, analogue de la classe QueryParser, qui traite les règles. On suppose qu’une règle soit un record JSON de la forme { "body" : B , "head" : H} où B et H sont des-sous record JSON représentant des chemins. Par exemple, la règle name(x) -> contact(x) correspond au record
+{ "body" : { "name" : "?x" } , "head" : { "contact" : "?x" } }.
+
+Pour la connexion au key-value store.
+ * **KeyValueStoreConnection**, on choisi de la définir comme une sous-classe de **graal:Store**. Cette classe permet d’ouvrir la connexion au key-value store ainsi que de charger un ou plusieurs jeux de données. 
+ * **QueryKeyValueStore**, cette classe permet d’interroger un store avec un (ensemble) de requêtes. Rappel: les temps d’exécution des requêtes seront mesurés par la suite. Cette classe n’as pas de surper-classe pour l’instant.
+
+Pour l’implémentation du chainage arrière. 
+
+ * **BackwardChainingKeyValueStore**, hérite de **graal:BackwardChaining**
+Permet de calculer l’ensemble des réécritures d’une requête. Elle utilise les classes suivantes. 
+ * GraphOfNORLRuleDependency, hérite de **graal:GraphOfRuleDependency**
+Permet de calculer le graphe de dépendance des règles, et à vérifier certaines conditions de terminaison pour l’application des règles ou la réécriture. À cause de son héritage, il est obligatoire d’implémenter la méthode dependencyChecher qui vérifie s’il y a une dépendance entre deux règles. Si cela n’est pas nécessaire, le faire restituer toujours vrai.
+ * **DataSummary**, cette classe n’as pas de super-classe. Elle sert à calculer un résume des données qui peut ultérieurement améliorer la réécriture de requête, en filtrant des réécritures non-nécessaires. Rappel : le temps de calcul de cette structure sera mesuré. 
