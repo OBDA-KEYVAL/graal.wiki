@@ -14,6 +14,7 @@ Pour la représentation interne des requêtes et des règles.
 
 et restitue un objet Java représentant la requête. Attention, s'appuyer sur un parser JSON existent pour la tâche. D'ailleurs, on assume que toute variable soit précédée par un point d’interrogation ("?"). 
  * **RuleParser**, analogue de la classe QueryParser, qui traite les règles. On suppose qu’une règle soit un record JSON de la forme { "body" : B , "head" : H} où B et H sont des-sous record JSON représentant des chemins. Par exemple, la règle name(x) -> contact(x) correspond au record
+
 { "body" : { "name" : "?x" } , "head" : { "contact" : "?x" } }.
 
 Pour la connexion au key-value store.
@@ -25,5 +26,5 @@ Pour l’implémentation du chainage arrière.
  * **BackwardChainingKeyValueStore**, hérite de **graal:BackwardChaining**
 Permet de calculer l’ensemble des réécritures d’une requête. Elle utilise les classes suivantes. 
  * GraphOfNORLRuleDependency, hérite de **graal:GraphOfRuleDependency**
-Permet de calculer le graphe de dépendance des règles, et à vérifier certaines conditions de terminaison pour l’application des règles ou la réécriture. À cause de son héritage, il est obligatoire d’implémenter la méthode dependencyChecher qui vérifie s’il y a une dépendance entre deux règles. Si cela n’est pas nécessaire, le faire restituer toujours vrai.
+Permet de calculer le graphe de dépendance des règles, et à vérifier certaines conditions de terminaison pour l’application des règles pendant la réécriture. À cause de son héritage, il est obligatoire d’implémenter la méthode **dependencyChecher** qui vérifie s’il y a une dépendance entre deux règles. Si cela n’est pas nécessaire, le faire restituer toujours vrai.
  * **DataSummary**, cette classe n’as pas de super-classe. Elle sert à calculer un résume des données qui peut ultérieurement améliorer la réécriture de requête, en filtrant des réécritures non-nécessaires. Rappel : on a intérêt à mesurer le temps de calcul de cette structure. 
