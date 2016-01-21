@@ -1,6 +1,6 @@
 OBDA KeyVal (Cahier des charges)
 
-Classes java à implémenter. Le suffixe graal: indique que la classe existe déjà dans Graal.
+Classes java à implémenter. Le suffixe **graal: **indique que la classe existe déjà dans Graal.
 
 Pour la représentation interne des requêtes et des règles.
 
@@ -22,4 +22,4 @@ Pour l’implémentation du chainage arrière.
 Permet de calculer l’ensemble des réécritures d’une requête. Elle utilise les classes suivantes. 
  * GraphOfNORLRuleDependency, hérite de **graal:GraphOfRuleDependency**
 Permet de calculer le graphe de dépendance des règles, et à vérifier certaines conditions de terminaison pour l’application des règles ou la réécriture. À cause de son héritage, il est obligatoire d’implémenter la méthode dependencyChecher qui vérifie s’il y a une dépendance entre deux règles. Si cela n’est pas nécessaire, le faire restituer toujours vrai.
- * **DataSummary**, cette classe n’as pas de super-classe. Elle sert à calculer un résume des données qui peut ultérieurement améliorer la réécriture de requête, en filtrant des réécritures non-nécessaires. Rappel : le temps de calcul de cette structure sera mesuré. 
+ * **DataSummary**, cette classe n’as pas de super-classe. Elle sert à calculer un résume des données qui peut ultérieurement améliorer la réécriture de requête, en filtrant des réécritures non-nécessaires. Rappel : on a intérêt à mesurer le temps de calcul de cette structure. 
