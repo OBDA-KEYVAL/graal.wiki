@@ -5,10 +5,14 @@ Classes java à implémenter. Le suffixe **graal:** indique une classe de Graal 
 Pour la représentation interne des requêtes et des règles.
 
  * **Path-atom**, on choisi de le définir comme une sous classe de **graal:Atom**. Un path-atom est composé par un path-predicate et une instance de la classe **graal:Term** (son arité est toujours 1). Par exemple, _professor.name(bob) ou professor.telephone(x)_
- * **Path-predicate**, défini un chemin, ou séquencé de clés. Par exemple, professor.name
- * **Path-query**, est un path-atom ou le terme est toujours une variable, e.g. name(x). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans QueryParser).
- * **NORule**, on choisi de le définir comme une sous-classe de graal:Rule. Elle contient un seul path-atom en prémisse et en conclusion, qui peuvent utiliser des variables différentes. Par exempe, name(x) -> contact(x). Pour l’instant on rajoute aussi la vérification que une règle utilise des path-atoms sans constantes (qui reviennent en pratique à des path-queries, mais dont le type Java est différent). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans RuleParser).
- * **QueryParser**, cette classe prend en entrée une requête JSON (qu’on exprime en format JSON, e.g. { "parcours" : { "vers" : { "les" : { "feuilles" : "?x"  } } } )  et restitue la représentation interne de la requête. Attention, utiliser un parser JSON existent pour la tâche. On assume que toute variable soit précédée par un point d’intérrogaton ("?"). 
+ * **Path-predicate**, défini un chemin par une séquence de clés. Par exemple, _professor.name_ ou _s.b.c.d.r.g_
+ * **Path-query**, est un path-atom dont le terme est toujours une variable, e.g. name(x). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans QueryParser).
+ * **NORule**, on choisi de le définir comme une sous-classe de **graal:Rule**. Elle contient un seul path-atom en prémisse et un seul path-atom en conclusion, qui peuvent toutefois utiliser des variables différentes. Par exempe, name(x) -> contact(y). Pour l’instant on rajoute aussi la vérification que une règle utilise des path-atoms sans constantes (qui reviennent en pratique à des path-queries, mais dont le type Java est différent). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans RuleParser).
+ * **QueryParser**, cette classe prend en entrée une requête JSON, qu’on exprime en format JSON, e.g.
+
+ { "parcours" : { "vers" : { "les" : { "feuilles" : "?x"  } } } 
+
+et restitue un objet Java représentant la requête. Attention, s'appuyer sur un parser JSON existent pour la tâche. D'ailleurs, on assume que toute variable soit précédée par un point d’interrogation ("?"). 
  * **RuleParser**, analogue de la classe QueryParser, qui traite les règles. On suppose qu’une règle soit un record JSON de la forme { "body" : B , "head" : H} où B et H sont des-sous record JSON représentant des chemins. Par exemple, la règle name(x) -> contact(x) correspond au record
 { "body" : { "name" : "?x" } , "head" : { "contact" : "?x" } }.
 
