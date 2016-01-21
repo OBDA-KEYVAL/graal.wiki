@@ -1,10 +1,10 @@
 OBDA KeyVal (Cahier des charges)
 
-Classes java à implémenter. Le suffixe **graal:** indique que la classe existe déjà dans Graal.
+Classes java à implémenter. Le suffixe **graal:** indique une classe de Graal existante.
 
 Pour la représentation interne des requêtes et des règles.
 
- * **Path-atom**, on choisi de le définir comme une sous classe de **graal:Atom**. Un path-atom est composé par un path-predicate et une instance de la classe **graal:Term** (son arité est toujours 1). Par exemple, professor.name(bob) ou professor.telephone(x)
+ * **Path-atom**, on choisi de le définir comme une sous classe de **graal:Atom**. Un path-atom est composé par un path-predicate et une instance de la classe **graal:Term** (son arité est toujours 1). Par exemple, _professor.name(bob) ou professor.telephone(x)_
  * **Path-predicate**, défini un chemin, ou séquencé de clés. Par exemple, professor.name
  * **Path-query**, est un path-atom ou le terme est toujours une variable, e.g. name(x). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans QueryParser).
  * **NORule**, on choisi de le définir comme une sous-classe de graal:Rule. Elle contient un seul path-atom en prémisse et en conclusion, qui peuvent utiliser des variables différentes. Par exempe, name(x) -> contact(x). Pour l’instant on rajoute aussi la vérification que une règle utilise des path-atoms sans constantes (qui reviennent en pratique à des path-queries, mais dont le type Java est différent). Cette classe contient une méthode pour exporter la requête en format JSON (plus de détails dans RuleParser).
