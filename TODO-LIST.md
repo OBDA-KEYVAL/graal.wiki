@@ -18,7 +18,7 @@ et restitue un objet Java représentant la requête. Attention, s'appuyer sur un
 { "body" : { "name" : "?x" } , "head" : { "contact" : "?x" } }.
 
 Pour la connexion au key-value store.
- * **KeyValueStoreConnection**, on choisi de la définir comme une sous-classe de **graal:Store**. Cette classe permet d’ouvrir la connexion au key-value store ainsi que de charger un ou plusieurs jeux de données. 
+ * **KeyValueStore**, on choisi de la définir comme une sous-classe de **graal:Store**. Cette classe permet d’ouvrir la connexion au key-value store ainsi que de charger un ou plusieurs jeux de données. 
  * **QueryKeyValueStore**, cette classe permet d’interroger un store avec un (ensemble) de requêtes. Rappel: les temps d’exécution des requêtes seront mesurés par la suite. Cette classe n’as pas de surper-classe pour l’instant.
 
 Pour l’implémentation du chainage arrière. 
