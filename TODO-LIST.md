@@ -20,11 +20,11 @@ et restitue un objet Java représentant la requête. Attention, s'appuyer sur un
 Pour la connexion au key-value store.
  * **KeyValueStore**, on choisi de la définir comme une sous-classe de **graal:Store**. Cette classe permet d’ouvrir la connexion au key-value store ainsi que de charger un ou plusieurs jeux de données. 
  * **QueryKeyValueStore**, cette classe permet d’interroger un store avec un (ensemble) de requêtes. Rappel: les temps d’exécution des requêtes seront mesurés par la suite. Cette classe n’as pas de surper-classe pour l’instant.
-
+GraphOfNORLRuleDependency
 Pour l’implémentation du chainage arrière. 
 
  * **BackwardChainingKeyValueStore**, hérite de **graal:BackwardChaining**
 Permet de calculer l’ensemble des réécritures d’une requête. Elle utilise les classes suivantes. 
- * GraphOfNORLRuleDependency, hérite de **graal:GraphOfRuleDependency**
+ * **GraphOfNORLRuleDependency**, hérite de **graal:GraphOfRuleDependency**
 Permet de calculer le graphe de dépendance des règles, et à vérifier certaines conditions de terminaison pour l’application des règles pendant la réécriture. À cause de son héritage, il est obligatoire d’implémenter la méthode **dependencyChecher** qui vérifie s’il y a une dépendance entre deux règles. Si cela n’est pas nécessaire, le faire restituer toujours vrai.
  * **DataSummary**, cette classe n’as pas de super-classe. Elle sert à calculer un résume des données qui peut ultérieurement améliorer la réécriture de requête, en filtrant des réécritures non-nécessaires. Rappel : on a intérêt à mesurer le temps de calcul de cette structure. 
